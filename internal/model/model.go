@@ -1,14 +1,19 @@
 package model
 
+import "fmt"
+
+var ErrAnalyzerExecutionNotFound = fmt.Errorf("analyzer execution not found")
+
 type Metadata struct {
 	DateSent string
 }
 
 type AnalyzerExecution struct {
-	Id         int
-	Metadata   Metadata
-	LogFile    string
-	FoundTests []Test
+	Id             int
+	Metadata       Metadata
+	LogFile        string
+	FoundTests     []Test
+	ZipArchivePath string
 }
 
 type FsOperation struct {
@@ -26,4 +31,9 @@ type Test struct {
 type FileSystemExecution struct {
 	FileSystem      string
 	ExecutionResult []FsOperationResult
+}
+
+type AnalyzerExecutionBriefView struct {
+	Id   int
+	Meta Metadata
 }

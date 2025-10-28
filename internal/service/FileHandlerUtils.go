@@ -65,9 +65,10 @@ func ExtractTheAnalyzerExecution(base string) (model.AnalyzerExecution, error) {
 		return model.AnalyzerExecution{}, fmt.Errorf("failed to extract metadata.json")
 	}
 	return model.AnalyzerExecution{
-		Id:         0,
-		Metadata:   *metadata,
-		LogFile:    logfile,
-		FoundTests: tests,
+		Id:             0,
+		Metadata:       *metadata,
+		LogFile:        logfile,
+		FoundTests:     tests,
+		ZipArchivePath: base,
 	}, nil
 }

@@ -16,10 +16,10 @@ func (arrayRepository ArrayRepository) SaveAnalyzerExecution(ctx context.Context
 	return len(arrayRepository.AnalyzerExecutions), nil
 }
 
-func (arrayRepository ArrayRepository) ListAnalyzerExecutions(ctx context.Context) ([]AnalyzerExecutionBriefView, error) {
-	result := make([]AnalyzerExecutionBriefView, 0)
+func (arrayRepository ArrayRepository) ListAnalyzerExecutions(ctx context.Context) ([]model.AnalyzerExecutionBriefView, error) {
+	result := make([]model.AnalyzerExecutionBriefView, 0)
 	for idx, analyzerExecution := range arrayRepository.AnalyzerExecutions {
-		result = append(result, AnalyzerExecutionBriefView{idx, analyzerExecution.Metadata})
+		result = append(result, model.AnalyzerExecutionBriefView{Id: idx, Meta: analyzerExecution.Metadata})
 	}
 	return result, nil
 }
